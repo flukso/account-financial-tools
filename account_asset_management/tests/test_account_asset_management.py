@@ -879,11 +879,11 @@ class TestAssetManagement(AccountTestInvoicingCommon):
             )
         )
         reverse_wizard = wiz.save()
-        reverse_wizard.write({"journal_id": depreciation_line.move_id.journal_id.id})
+        reverse_wizard.reverse_move()
         ict0.invalidate_recordset()
-        self.assertEqual(ict0.value_depreciated, 500)
-        self.assertEqual(ict0.value_residual, 1000)
-        self.assertEqual(len(original_move.reversal_move_ids), 0)
+        self.assertEqual(ict0.value_depreciated, 0)
+        self.assertEqual(ict0.value_residual, 1500)
+        self.assertEqual(original_move.reversal_move_ids.state, "posted")
 
     @mute_logger("odoo.models.unlink")
     def test_19_unlink_entries(self):
