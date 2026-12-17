@@ -404,8 +404,6 @@
         <field name="binding_model_id" ref="model_account_asset" />
         <field name="binding_view_types">form</field>
         <field name="res_model">account.move.line</field>
-        <field
-            name="domain"
-        >['|',('asset_id','in',context.get('active_ids')),('asset_id','=','id')]</field>
+        <field name="domain">[('asset_id', 'in', active_ids)]</field>
     </record>
 </odoo>

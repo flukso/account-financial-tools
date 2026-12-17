@@ -103,7 +103,7 @@ class AccountAssetRemove(models.TransientModel):
         )
         for line in inv_lines:
             inv = line.move_id
-            comp_curr = inv.currency_id
+            comp_curr = inv.company_id.currency_id
             inv_curr = inv.currency_id
             if line.move_id.payment_state == "paid" or line.parent_state == "draft":
                 account_sale_id = line.account_id.id
